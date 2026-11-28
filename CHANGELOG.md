@@ -1,5 +1,11 @@
 # next-devtools-mcp
 
+## 0.4.3
+
+### Patch Changes
+
+- [#164](https://github.com/vercel/next-devtools-mcp/pull/164) [`61022ca`](https://github.com/vercel/next-devtools-mcp/commit/61022cae51667aa2dbd3694c08aef2e616089ae9) Thanks [@tlq5l](https://github.com/tlq5l)! - Accept `null` for the optional `port` argument of `nextjs_index` and the optional `args` argument of `nextjs_call`, treating it as omitted.
+
 ## 0.4.2
 
 ### Patch Changes

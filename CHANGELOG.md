@@ -1,5 +1,15 @@
 # next-devtools-mcp
 
+## 0.4.2
+
+### Patch Changes
+
+- [#171](https://github.com/vercel/next-devtools-mcp/pull/171) [`548df2c`](https://github.com/vercel/next-devtools-mcp/commit/548df2c5a2632cd7ae4839d3d02c1fd1b593e0ee) Thanks [@aurorascharff](https://github.com/aurorascharff)! - Report why `nextjs_index` could not reach an explicit port (for example "Cannot connect to Next.js dev server") instead of "No MCP tools found ... may not be running Next.js 16+", and use `NEXT_DEVTOOLS_HOST` in the URLs of auto-discovered servers.
+
+- [#168](https://github.com/vercel/next-devtools-mcp/pull/168) [`68618cb`](https://github.com/vercel/next-devtools-mcp/commit/68618cb62fc734c25fb8e14a5613e4742d137fa5) Thanks [@aurorascharff](https://github.com/aurorascharff)! - Include the MIT license in the published npm package.
+
+- [#169](https://github.com/vercel/next-devtools-mcp/pull/169) [`d58baee`](https://github.com/vercel/next-devtools-mcp/commit/d58baee2e2f90628846b254c627385bd10b55f28) Thanks [@aurorascharff](https://github.com/aurorascharff)! - Upgrade Zod to 4.6.7 to address GHSA-mrhx-c7xc-m3w5.
+
 ## 0.4.1
 
 ### Patch Changes

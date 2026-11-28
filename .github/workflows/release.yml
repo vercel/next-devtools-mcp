@@ -31,10 +31,10 @@ jobs:
           cache: pnpm
           registry-url: 'https://registry.npmjs.org'
 
-      # Trusted publishing (OIDC) needs npm >= 11.5.1; the version bundled with
-      # Node does not satisfy this yet.
+      # Trusted publishing needs npm >= 11.5.1. pnpm 9 forwards --no-git-checks
+      # to npm publish, which npm 12 rejects.
       - name: Update npm for trusted publishing
-        run: npm install -g npm@latest
+        run: npm install -g npm@11.21.3
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

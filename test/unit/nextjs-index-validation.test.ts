@@ -30,6 +30,15 @@ describe("nextjs_index candidate validation", () => {
     expect(result.message).toBe("Found 1 Next.js server with MCP enabled")
   })
 
+  it("treats a null port as omitted and runs auto-discovery", async () => {
+    vi.mocked(getAllAvailableServers).mockResolvedValue(candidates)
+    vi.mocked(listNextJsTools).mockResolvedValue([])
+    const omitted = JSON.parse(await handler())
+    const nulled = JSON.parse(await handler({ port: null }))
+    expect(getAllAvailableServers).toHaveBeenCalledTimes(2)
+    expect(nulled).toEqual(omitted)
+  })
+
   it("returns no-servers guidance when every candidate fails validation", async () => {
     vi.mocked(getAllAvailableServers).mockResolvedValue(candidates)
     vi.mocked(listNextJsTools).mockResolvedValue([])
@@ -42,14 +51,5 @@ describe("nextjs_index candidate validation", () => {
   it("still rejects an invalid explicit port candidate", async () => {
     vi.mocked(listNextJsTools).mockResolvedValue([])
     expect(JSON.parse(await handler({ port: 3000 })).success).toBe(false)
-  })
-
-  it("treats a null port as omitted and runs auto-discovery", async () => {
-    vi.mocked(getAllAvailableServers).mockResolvedValue(candidates)
-    vi.mocked(listNextJsTools).mockResolvedValue([])
-    const omitted = JSON.parse(await handler())
-    const nulled = JSON.parse(await handler({ port: null }))
-    expect(getAllAvailableServers).toHaveBeenCalledTimes(2)
-    expect(nulled).toEqual(omitted)
   })
 })

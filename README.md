@@ -178,14 +178,7 @@ The gateways do not do the work themselves — they tell the agent where the doc
 <details>
 <summary><code>nextjs_index</code> — discover servers</summary>
 
-Scans common ports for running Next.js 16+ dev servers and lists each server's built-in runtime tools at `/_next/mcp`.
-
-Input:
-- `port` (optional) — probe this port directly instead of auto-discovering. `null` is treated as omitted and triggers auto-discovery, the same as leaving it out.
-
-```jsonc
-{ "port": 3000 }
-```
+Call `nextjs_index` without arguments to discover running Next.js 16+ dev servers. To check one port directly, pass it as `{ "port": 3000 }`.
 
 Runtime tools exposed by Next.js (varies by version):
 - `get_errors` — current build, runtime, and type errors
@@ -206,11 +199,13 @@ Calls one runtime tool on a discovered server. Run `nextjs_index` first to find 
 Input:
 - `port` (required) — dev server port
 - `toolName` (required) — runtime tool to invoke
-- `args` (optional) — arguments object, only if the tool requires them; `null` is treated as omitted
+- `args` (optional) — arguments object, only if the tool requires them
 
 ```jsonc
 { "port": 3000, "toolName": "get_errors" }
 ```
+
+If your client sends `null` for `args`, the runtime tool receives an empty object, just as when you omit it. Passing `null` for the optional port on `nextjs_index` runs automatic discovery.
 
 Output: JSON with the tool's result. Upstream requests, including response-body reads, have a 60-second deadline. Cancelling an MCP request aborts its upstream network work; discovery also releases response bodies used only to detect the protocol.
 

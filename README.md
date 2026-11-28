@@ -178,11 +178,7 @@ The gateways do not do the work themselves — they tell the agent where the doc
 <details>
 <summary><code>nextjs_index</code> — discover servers</summary>
 
-Call `nextjs_index` without arguments to discover running Next.js 16+ dev servers, or pass a port to check one directly:
-
-```json
-{ "port": 3000 }
-```
+Call `nextjs_index` without arguments to discover running Next.js 16+ dev servers. To check one port directly, pass it as `{ "port": 3000 }`.
 
 The result lists each server's URL, port, and tools, including the arguments each tool accepts. Available tools depend on your Next.js version and configuration. See the [Next.js runtime tools reference](https://nextjs.org/docs/app/guides/mcp#runtime-tools) for details.
 

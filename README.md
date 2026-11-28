@@ -152,7 +152,7 @@ Start your Next.js dev server:
 npm run dev
 ```
 
-Next.js 16+ enables its MCP endpoint by default at `http://localhost:3000/_next/mcp`. `next-devtools-mcp` discovers and connects to it automatically — no config needed.
+Next.js 16+ exposes `/_next/mcp` on the dev server's port. For example, if your app runs at `http://localhost:3000`, its MCP endpoint is `http://localhost:3000/_next/mcp`.
 
 Then ask your agent about the running app:
 
@@ -180,14 +180,7 @@ The gateways do not do the work themselves — they tell the agent where the doc
 
 Call `nextjs_index` without arguments to discover running Next.js 16+ dev servers. To check one port directly, pass it as `{ "port": 3000 }`.
 
-Runtime tools exposed by Next.js (varies by version):
-- `get_errors` — current build, runtime, and type errors
-- `get_logs` — path to the dev log file (browser console + server output)
-- `get_page_metadata` — routes, pages, component metadata
-- `get_project_metadata` — project structure, config, dev server URL
-- `get_server_action_by_id` — resolve a Server Action ID to its source file
-
-Output: JSON listing discovered servers (port, PID, URL) and their tools.
+The result lists each server's URL, port, and tools, including the arguments each tool accepts. Available tools depend on your Next.js version and configuration. See the [Next.js runtime tools reference](https://nextjs.org/docs/app/guides/mcp#runtime-tools) for details.
 
 </details>
 
@@ -245,17 +238,13 @@ What remains: `nextjs_index`, `nextjs_call`, `nextjs_docs`, and `browser_eval`.
 
 ## Privacy & Telemetry
 
-`next-devtools-mcp` collects anonymous usage telemetry to improve the tool:
+`next-devtools-mcp` counts how many times each tool is called in a session. It sends these counts with the OS and its version, CPU architecture, Node.js version, an anonymous ID, a session ID, and a project ID. The project ID is a salted hash of the working directory.
 
-- **Tool usage** — which MCP tools are invoked (e.g. `nextjs_index`, `nextjs_call`)
-- **Error events** — anonymous error messages when tools fail
-- **Session metadata** — session ID, timestamps, basic environment (OS, Node.js version)
-
-**Not collected:** your code, file contents or paths, personal data, credentials, or tool arguments (only tool names).
+Telemetry does not include the directory path itself, file contents, tool arguments, or error messages.
 
 Local files live under `~/.next-devtools-mcp/` (anonymous `telemetry-id`, `telemetry-salt`, and a debug log `mcp.log`).
 
-**Opt out** by setting the environment variable (add it to `~/.zshrc` / `~/.bashrc` to persist):
+**Opt out** by setting `NEXT_TELEMETRY_DISABLED=1` in your MCP server's environment. If you start your client from a shell, run this first:
 
 ```bash
 export NEXT_TELEMETRY_DISABLED=1
@@ -271,10 +260,7 @@ rm -rf ~/.next-devtools-mcp
 
 **`ERR_MODULE_NOT_FOUND` referencing `next-devtools-mcp/dist`** — clear your npx cache and restart your MCP client. The server reinstalls fresh.
 
-**`[error] No server info found`** — `nextjs_index` / `nextjs_call` need a running Next.js 16+ dev server:
-1. Start it: `npm run dev`
-2. Confirm Next.js 16+ (the `/_next/mcp` endpoint only exists there)
-3. Verify it started without errors
+**No dev server found:** Start your Next.js 16+ app with `npm run dev` and check the port in its startup output. If automatic discovery misses it, ask your agent to call `nextjs_index` with that port.
 
 `browser_eval` and `nextjs_docs` work without a dev server.
 
